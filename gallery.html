@@ -6,7 +6,15 @@
 <title>Gallery | Nurettin ABIKA</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Bookman Old Style',Georgia,serif;}
-body{background:linear-gradient(180deg,#020617,#081223,#0f172a);color:white;min-height:100vh;}
+body{background:linear-gradient(180deg,#020617,#081223,#0f172a);color:white;min-height:100vh;overflow-x:hidden;}
+/* YILDIZLAR */
+#stars{position:fixed;inset:0;z-index:-2;pointer-events:none;}
+.star{position:absolute;background:white;border-radius:50%;animation:twinkle 4s infinite,drift 20s linear infinite;}
+@keyframes twinkle{0%,100%{opacity:.2;}50%{opacity:.9;}}
+@keyframes drift{0%{transform:translateY(0);}100%{transform:translateY(-80px);}}
+.moon{position:fixed;top:100px;right:80px;width:55px;height:55px;border-radius:50%;background:#f4edc0;opacity:.25;box-shadow:0 0 8px rgba(255,243,196,.18),0 0 16px rgba(255,243,196,.10);z-index:-1;}
+.shooting-star{position:fixed;top:150px;left:-100px;width:4px;height:4px;background:white;border-radius:50%;box-shadow:0 0 12px white;animation:shoot 10s linear infinite;z-index:-1;}
+@keyframes shoot{0%{transform:translate(0,0);opacity:0;}5%{opacity:1;}100%{transform:translate(1700px,800px);opacity:0;}}
 h1{font-size:36px;text-align:center;margin-top:40px;}
 p{text-align:center;opacity:.8;margin:10px 0 20px;}
 .back{display:block;width:fit-content;margin:0 auto 30px;background:#2563eb;color:white;text-decoration:none;padding:10px 20px;border-radius:30px;font-weight:bold;}
@@ -20,6 +28,10 @@ footer{text-align:center;padding:20px;opacity:.7;font-size:14px;}
 </style>
 </head>
 <body>
+
+<div id="stars"></div>
+<div class="moon"></div>
+<div class="shooting-star"></div>
 
 <h1>📸 My Gallery</h1>
 <p>Travel • Culture • Life</p>
@@ -48,6 +60,17 @@ document.querySelectorAll('.gallery img').forEach(img => {
     document.getElementById('lightbox').style.display = 'flex';
   }
 });
+// YILDIZLARI OLUŞTUR
+const stars = document.getElementById('stars');
+for(let i=0;i<180;i++){
+  const star = document.createElement('div');
+  star.className='star';
+  const size = Math.random()*2+1;
+  star.style.width=size+'px'; star.style.height=size+'px';
+  star.style.left=Math.random()*100+'%'; star.style.top=Math.random()*100+'%';
+  star.style.animationDelay=Math.random()*8+'s';
+  stars.appendChild(star);
+}
 </script>
 
 </body>
