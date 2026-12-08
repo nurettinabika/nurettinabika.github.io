@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -46,7 +46,7 @@ footer{text-align:center;padding:25px;background:rgba(255,255,255,.05);font-size
 <div class="lang">
 <button id="btn-en" onclick="setLang('en')">🇬🇧 EN</button>
 <button id="btn-tr" onclick="setLang('tr')">🇹🇷 TR</button>
-<button id="btn-ar" onclick="setLang('ar')">🇸🇦 AR</button>
+<button id="btn-ar" onclick="setLang('ar')">🇦🇪 AR</button>
 </div>
 <nav>
 <a href="#home" id="navHome">Home</a>
@@ -120,7 +120,7 @@ en:{
   cvTitle:"Curriculum Vitae",
   eduTitle:"Education", eduText:"French Language Graduate",
   skillTitle:"Technical Skills", skillText:"Debian KDE Linux User, Software Installation & Configuration, System Setup & Maintenance, Computer Troubleshooting, Internet & Productivity Tools",
-  langTitle:"Languages", langText:"🇹🇷 Turkish — Native<br>🇬🇧 English — Advanced<br>🇫🇷 French — Fluent<br>🇸🇦 Arabic — Beginner (Learning Alphabet)",
+  langTitle:"Languages", langText:"🇹🇷 Turkish — Native<br>🇬🇧 English — Advanced<br>🇫🇷 French — Fluent<br>🇦🇪 Arabic — Beginner (Learning Alphabet)",
   dlTitle:"Download CV",
   galleryTitle:"Gallery",
   contactTitle:"Contact",
@@ -135,7 +135,7 @@ tr:{
   cvTitle:"Özgeçmiş",
   eduTitle:"Eğitim", eduText:"Fransız Dili Mezunu",
   skillTitle:"Teknik Beceriler", skillText:"Debian KDE Linux Kullanıcısı, Yazılım Kurulumu ve Yapılandırması, Sistem Kurulumu ve Bakımı, Bilgisayar Sorun Giderme, İnternet ve Verimlilik Araçları",
-  langTitle:"Diller", langText:"🇹🇷 Türkçe — Anadil<br>🇬🇧 İngilizce — İleri Seviye<br>🇫🇷 Fransızca — Akıcı<br>🇸🇦 Arapça — Başlangıç (Alfabe Öğreniyorum)",
+  langTitle:"Diller", langText:"🇹🇷 Türkçe — Anadil<br>🇬🇧 İngilizce — İleri Seviye<br>🇫🇷 Fransızca — Akıcı<br>🇦🇪 Arapça — Başlangıç (Alfabe Öğreniyorum)",
   dlTitle:"CV İndir",
   galleryTitle:"Galeri",
   contactTitle:"İletişim",
@@ -150,7 +150,7 @@ ar:{
   cvTitle:"السيرة الذاتية",
   eduTitle:"التعليم", eduText:"خريج اللغة الفرنسية",
   skillTitle:"المهارات التقنية", skillText:"مستخدم Debian KDE Linux، تثبيت البرامج وتكوينها، إعداد النظام وصيانته، استكشاف أخطاء الكمبيوتر وإصلاحها، أدوات الإنترنت والإنتاجية",
-  langTitle:"اللغات", langText:"🇹🇷 التركية — اللغة الأم<br>🇬🇧 الإنجليزية — متقدم<br>🇫🇷 الفرنسية — بطلاقة<br>🇸🇦 العربية — مبتدئ (أتعلم الحروف)",
+  langTitle:"اللغات", langText:"🇹🇷 التركية — اللغة الأم<br>🇬🇧 الإنجليزية — متقدم<br>🇫🇷 الفرنسية — بطلاقة<br>🇦🇪 العربية — مبتدئ (أتعلم الحروف)",
   dlTitle:"تحميل السيرة الذاتية",
   galleryTitle:"المعرض",
   contactTitle:"تواصل",
@@ -163,6 +163,14 @@ function setLang(lang){
   localStorage.setItem("lang",lang);
   document.querySelectorAll('.lang button').forEach(b=>b.classList.remove('active'));
   document.getElementById('btn-'+lang).classList.add('active');
+  // YÖN DEĞİŞİMİ BURADA
+  if(lang === 'ar'){
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = lang;
+  }
   const t = data[lang];
   document.getElementById("welcome").innerHTML=t.welcome;
   document.getElementById("aboutTitle").innerHTML=t.about;
