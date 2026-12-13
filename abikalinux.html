@@ -74,16 +74,15 @@ color: #000;
 box-shadow: 0 0 10px var(--neon-blue);
 }
 
-/* DÜZELTİLEN LOGO AYARI */
+/* LOGO AYARI */
 .logo-img {
-height: 90px !important;
+height: 110px !important;
 width: auto !important;
-max-width: 300px !important;
+max-width: 90vw;
 object-fit: contain;
-margin-bottom: 5px;
+margin-bottom: 0px;
 filter: drop-shadow(0 0 15px rgba(0, 210, 255, 0.5));
 transition: transform 0.3s ease;
-display: block;
 }
 
 .logo-img:hover {
@@ -93,7 +92,7 @@ transform: scale(1.05);
 nav {
 display: flex;
 gap: 30px;
-margin-top: 5px;
+margin-top: 15px;
 }
 
 nav a {
@@ -321,9 +320,8 @@ html[dir="rtl"] .hero h1 { letter-spacing: normal; }
 .hero p { font-size: 1.2rem; }
 .gallery { grid-template-columns: 1fr; }
 .lang-switch { top: 15px; right: 15px; }
-html[dir="rtl"] .lang-switch { right: auto; left: 15px; }
 header { padding-top: 50px; }
-.logo-img { height: 45px !important; max-width: 180px !important; }
+.logo-img { height: 70px !important; }
 }
 </style>
 </head>
@@ -336,8 +334,8 @@ header { padding-top: 50px; }
 <button class="lang-btn" onclick="changeLanguage('ar', event)">AR</button>
 </div>
 
-<!-- LOGO BURADA -->
-<a href="abikalinux.html"><img src="logo.jpg" alt="ABIKA Logo" class="logo-img"></a>
+<!-- RESİM YOLU ABIKA KLASÖRÜNE GÖRE GÜNCELLENDİ -->
+<a href="abikalinux.html"><img src="ABIKA/logo.jpg" alt="ABIKA Logo" class="logo-img"></a>
 
 <nav>
 <a href="#features" data-i18n="nav_features">Features</a>
@@ -378,17 +376,14 @@ header { padding-top: 50px; }
 <section id="gallery" class="screenshots">
 <h2 class="section-title" data-i18n="gallery_title">Visual Feast</h2>
 <div class="gallery">
+<!-- NEON LOGO VE GALERİ1 YÜKLENDİ -->
 <div class="gallery-item">
-<img src="neon-logo.jpg" alt="ABIKA Neon Logo">
+<img src="ABIKA/neon-logo.jpg" alt="ABIKA Neon Logo">
 <p data-i18n="gallery_sub1">Customized Calamares Installer</p>
 </div>
 <div class="gallery-item">
-<img src="masaustu.jpg" alt="ABIKA Desktop">
+<img src="ABIKA/galeri1.jpg" alt="ABIKA Desktop">
 <p data-i18n="gallery_sub2">Sleek and Modern KDE Desktop</p>
-</div>
-<div class="gallery-item">
-<img src="kurulum.jpg" alt="ABIKA Installer">
-<p data-i18n="gallery_sub1">Customized Calamares Installer</p>
 </div>
 </div>
 </section>
