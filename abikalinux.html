@@ -137,12 +137,16 @@ opacity: 0.4;
 z-index: -1;
 }
 
+/* BAŞLIK - Ekrana göre büyüyüp küçülür */
+.baslik-sinifi {
+font-size: clamp(3rem, 8vw, 6rem);
+letter-spacing: 2px;
+}
+
 .hero h1 {
-font-size: 5rem;
 color: #fff;
 text-shadow: 0 0 20px var(--neon-blue), 0 0 40px var(--neon-cyan);
 margin-bottom: 10px;
-letter-spacing: 3px;
 animation: glow 3s ease-in-out infinite alternate;
 }
 
@@ -313,13 +317,14 @@ text-decoration: none;
 /* RTL Desteği */
 html[dir="rtl"] .lang-switch { right: auto; left: 5%; }
 html[dir="rtl"] .hero h1 { letter-spacing: normal; }
+html[dir="rtl"] .baslik-sinifi { letter-spacing: normal; }
 
 /* Mobil Uyumluluk */
 @media (max-width: 768px) {
-.hero h1 { font-size: 3rem; }
 .hero p { font-size: 1.2rem; }
 .gallery { grid-template-columns: 1fr; }
 .lang-switch { top: 15px; right: 15px; }
+html[dir="rtl"] .lang-switch { right: auto; left: 15px; }
 header { padding-top: 50px; }
 .logo-img { height: 70px !important; }
 }
@@ -350,7 +355,7 @@ header { padding-top: 50px; }
 <div class="shooting-star"></div>
 <div class="shooting-star"></div>
 
-<h1>ABIKA LINUX</h1>
+<h1 class="baslik-sinifi">ABIKA LINUX</h1>
 <p data-i18n="hero_desc">Combining Debian's unwavering power with a modern KDE desktop and neon electric blue aesthetics.</p>
 <a href="#download" class="btn" data-i18n="hero_btn">Explore Now</a>
 </section>
