@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ABIKA Linux | The Future Debian Experience</title>
+<title>ABIKA | The Future Debian Experience</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* Renk Değişkenleri */
@@ -24,6 +24,10 @@ box-sizing: border-box;
 font-family: 'Rajdhani', sans-serif;
 }
 
+html {
+scroll-behavior: smooth;
+}
+
 body {
 background-color: var(--bg-color);
 color: var(--text-main);
@@ -37,7 +41,7 @@ header {
 display: flex;
 flex-direction: column;
 align-items: center;
-padding: 10px 5%;
+padding: 12px 5%;
 background: rgba(5, 5, 16, 0.9);
 backdrop-filter: blur(10px);
 position: fixed;
@@ -76,7 +80,7 @@ box-shadow: 0 0 10px var(--neon-blue);
 
 /* LOGO AYARI */
 .logo-img {
-height: 110px !important;
+height: 95px !important;
 width: auto !important;
 max-width: 90vw;
 object-fit: contain;
@@ -92,7 +96,7 @@ transform: scale(1.05);
 nav {
 display: flex;
 gap: 30px;
-margin-top: 15px;
+margin-top: 10px;
 }
 
 nav a {
@@ -110,13 +114,13 @@ text-shadow: 0 0 10px var(--neon-blue);
 
 /* Kahraman (Hero) Bölümü */
 .hero {
-height: 100vh;
+min-height: 100vh;
 display: flex;
 flex-direction: column;
 justify-content: center;
 align-items: center;
 text-align: center;
-padding: 0 20px;
+padding: 160px 20px 60px;
 background: radial-gradient(circle at center, rgba(58, 123, 213, 0.15) 0%, var(--bg-color) 70%);
 position: relative;
 overflow: hidden;
@@ -139,8 +143,8 @@ z-index: -1;
 
 /* BAŞLIK - Ekrana göre büyüyüp küçülür */
 .baslik-sinifi {
-font-size: clamp(3rem, 8vw, 6rem);
-letter-spacing: 2px;
+font-size: clamp(3.5rem, 9vw, 6.5rem);
+letter-spacing: 6px;
 }
 
 .hero h1 {
@@ -248,6 +252,29 @@ font-size: 1.8rem;
 margin-bottom: 15px;
 }
 
+/* Sistem Gereksinimleri Şeridi */
+.specs-bar {
+margin-top: 60px;
+padding: 30px;
+background: rgba(0, 210, 255, 0.04);
+border: 1px solid rgba(0, 210, 255, 0.18);
+border-radius: 15px;
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 20px;
+}
+
+.spec-item h4 {
+color: var(--neon-blue);
+font-size: 1.3rem;
+margin-bottom: 5px;
+}
+
+.spec-item p {
+color: var(--text-muted);
+font-size: 1.1rem;
+}
+
 /* Ekran Görüntüleri Bölümü */
 .screenshots {
 padding: 100px 5%;
@@ -259,22 +286,25 @@ z-index: 10;
 
 .gallery {
 display: grid;
-grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
 gap: 30px;
 margin-top: 40px;
 }
 
 .gallery img {
 width: 100%;
+aspect-ratio: 16 / 9;
+object-fit: cover;
 border-radius: 10px;
 border: 2px solid rgba(0, 210, 255, 0.2);
-transition: border-color 0.3s ease, box-shadow 0.3s ease;
+transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 box-shadow: 0 10px 30px rgba(0,0,0,0.5);
 }
 
 .gallery img:hover {
 border-color: var(--neon-blue);
 box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+transform: scale(1.02);
 }
 
 .gallery-item p {
@@ -296,6 +326,12 @@ z-index: 10;
 font-size: 1.2rem;
 color: var(--text-muted);
 margin-bottom: 30px;
+}
+
+.iso-meta {
+margin-top: 20px;
+font-size: 1rem;
+color: var(--text-muted);
 }
 
 /* Alt Bilgi */
@@ -339,7 +375,6 @@ header { padding-top: 50px; }
 <button class="lang-btn" onclick="changeLanguage('ar', event)">AR</button>
 </div>
 
-<!-- RESİM YOLU ABIKA KLASÖRÜNE GÖRE GÜNCELLENDİ -->
 <a href="abikalinux.html"><img src="ABIKA/logo.jpg" alt="ABIKA Logo" class="logo-img"></a>
 
 <nav>
@@ -355,7 +390,7 @@ header { padding-top: 50px; }
 <div class="shooting-star"></div>
 <div class="shooting-star"></div>
 
-<h1 class="baslik-sinifi">ABIKA LINUX</h1>
+<h1 class="baslik-sinifi">ABIKA</h1>
 <p data-i18n="hero_desc">Combining Debian's unwavering power with a modern KDE desktop and neon electric blue aesthetics.</p>
 <a href="#download" class="btn" data-i18n="hero_btn">Explore Now</a>
 </section>
@@ -376,18 +411,36 @@ header { padding-top: 50px; }
 <p data-i18n="feat3_desc">Experience a visual feast with stunning electric blue and space-themed custom wallpapers.</p>
 </div>
 </div>
+
+<div class="specs-bar">
+<div class="spec-item">
+<h4 data-i18n="spec1_title">Architecture</h4>
+<p>x86_64 (64-bit AMD / Intel)</p>
+</div>
+<div class="spec-item">
+<h4 data-i18n="spec2_title">Memory (RAM)</h4>
+<p data-i18n="spec2_desc">4 GB Minimum (8 GB Recommended)</p>
+</div>
+<div class="spec-item">
+<h4 data-i18n="spec3_title">Storage</h4>
+<p data-i18n="spec3_desc">25 GB Free Disk Space</p>
+</div>
+<div class="spec-item">
+<h4 data-i18n="spec4_title">Desktop & Base</h4>
+<p>Debian Stable + KDE Plasma</p>
+</div>
+</div>
 </section>
 
 <section id="gallery" class="screenshots">
 <h2 class="section-title" data-i18n="gallery_title">Visual Feast</h2>
 <div class="gallery">
-<!-- NEON LOGO VE GALERİ1 YÜKLENDİ -->
 <div class="gallery-item">
-<img src="ABIKA/neon-logo.jpg" alt="ABIKA Neon Logo">
+<img src="ABIKA/neon-logo.jpg" alt="ABIKA Calamares Installer">
 <p data-i18n="gallery_sub1">Customized Calamares Installer</p>
 </div>
 <div class="gallery-item">
-<img src="ABIKA/galeri1.jpg" alt="ABIKA Desktop">
+<img src="ABIKA/galeri1.jpg" alt="ABIKA KDE Desktop">
 <p data-i18n="gallery_sub2">Sleek and Modern KDE Desktop</p>
 </div>
 </div>
@@ -396,11 +449,12 @@ header { padding-top: 50px; }
 <section id="download" class="download-section">
 <h2 class="section-title" data-i18n="download_title">Discover ABIKA</h2>
 <p data-i18n="download_desc">Download the ISO safely via SourceForge and experience it on your own computer.</p>
-<a href="#" class="btn" data-i18n="download_btn">Download ISO (Coming Soon)</a>
+<a href="#" class="btn" data-i18n="download_btn">Download ABIKA 1.0 ISO (Coming Soon)</a>
+<div class="iso-meta" data-i18n="iso_meta">Version 1.0 • 64-bit Live & Installable ISO (~4.5 GB)</div>
 </section>
 
 <footer>
-<p>© 2026 ABIKA Linux. <span data-i18n="footer_credit">Developed by</span> <a href="https://github.com/nurettinabika" target="_blank">Nurettin Abika</a>.</p>
+<p>© 2026 ABIKA. <span data-i18n="footer_credit">Developed by</span> <a href="https://github.com/nurettinabika" target="_blank">Nurettin Abika</a>.</p>
 </footer>
 
 <script>
@@ -412,20 +466,28 @@ hero_btn: "Explore Now", features_title: "Why ABIKA?",
 feat1_title: "🛡️ Debian Assurance", feat1_desc: "Built on one of the world's most stable and secure foundations. Provides uninterrupted performance.",
 feat2_title: "🚀 KDE Plasma Power", feat2_desc: "Shape your system exactly to your liking with the modern, sleek, and highly customizable KDE desktop environment.",
 feat3_title: "💙 Neon Aesthetics", feat3_desc: "Experience a visual feast with stunning electric blue and space-themed custom wallpapers.",
+spec1_title: "Architecture", spec2_title: "Memory (RAM)", spec2_desc: "4 GB Minimum (8 GB Recommended)",
+spec3_title: "Storage", spec3_desc: "25 GB Free Disk Space", spec4_title: "Desktop & Base",
 gallery_title: "Visual Feast", gallery_sub1: "Customized Calamares Installer", gallery_sub2: "Sleek and Modern KDE Desktop",
 download_title: "Discover ABIKA", download_desc: "Download the ISO safely via SourceForge and experience it on your own computer.",
-download_btn: "Download ISO (Coming Soon)", footer_credit: "Developed by"
+download_btn: "Download ABIKA 1.0 ISO (Coming Soon)",
+iso_meta: "Version 1.0 • 64-bit Live & Installable ISO (~4.5 GB)",
+footer_credit: "Developed by"
 },
 tr: {
 nav_features: "Özellikler", nav_gallery: "Galeri", nav_download: "İndir",
-hero_desc: "Debian'ın sarsılmaz gücünü, modern KDE masaüstü ve neon elektrik mavisi estetiğiyle buluşturan, kişiselleştirilmiş işletim sistemi deneyimi.",
+hero_desc: "Debian'ın sarsılmaz gücünü, modern KDE masaüstü ve neon elektrik mavisi estetiğiyle buluşturan işletim sistemi deneyimi.",
 hero_btn: "Hemen İncele", features_title: "Neden ABIKA?",
 feat1_title: "🛡️ Debian Güvencesi", feat1_desc: "Dünyanın en kararlı ve güvenli temellerinden biri olan Debian üzerine inşa edildi. Kesintisiz performans sunar.",
 feat2_title: "🚀 KDE Plasma Gücü", feat2_desc: "Modern, şık ve son derece özelleştirilebilir KDE masaüstü ortamı ile sisteminizi tamamen size göre şekillendirin.",
 feat3_title: "💙 Neon Estetik", feat3_desc: "Göz alıcı elektrik mavisi ve uzay temalı özel duvar kağıtları ile bilgisayarınızı kullanırken görsel bir şölen yaşayın.",
+spec1_title: "Mimari", spec2_title: "Bellek (RAM)", spec2_desc: "Minimum 4 GB (8 GB Önerilen)",
+spec3_title: "Depolama", spec3_desc: "25 GB Boş Disk Alanı", spec4_title: "Masaüstü & Taban",
 gallery_title: "Görsel Şölen", gallery_sub1: "Özelleştirilmiş Calamares Kurulum Sihirbazı", gallery_sub2: "Şık ve Modern KDE Masaüstü",
 download_title: "ABIKA'yı Keşfedin", download_desc: "ISO dosyasını SourceForge üzerinden güvenle indirin ve kendi bilgisayarınızda deneyimleyin.",
-download_btn: "ISO İndir (Yakında)", footer_credit: "tarafından geliştirilmiştir:"
+download_btn: "ABIKA 1.0 ISO İndir (Yakında)",
+iso_meta: "Sürüm 1.0 • 64-bit Canlı ve Kurulabilir ISO (~4.5 GB)",
+footer_credit: "Geliştirici:"
 },
 ar: {
 nav_features: "المميزات", nav_gallery: "المعرض", nav_download: "تحميل",
@@ -434,9 +496,13 @@ hero_btn: "استكشف الآن", features_title: "لماذا ABIKA؟",
 feat1_title: "🛡️ ضمان دبيان", feat1_desc: "مبني على واحدة من أكثر الأسس استقراراً وأماناً في العالم. يوفر أداءً متواصلاً.",
 feat2_title: "🚀 قوة KDE Plasma", feat2_desc: "قم بتشكيل نظامك بالضبط كما تريد باستخدام بيئة سطح مكتب KDE الحديثة والأنيقة والقابلة للتخصيص بشكل كبير.",
 feat3_title: "💙 جماليات النيون", feat3_desc: "استمتع بمتعة بصرية مع خلفيات مذهلة باللون الأزرق الكهربائي ومواضيع فضائية.",
+spec1_title: "المعمارية", spec2_title: "الذاكرة (RAM)", spec2_desc: "4 جيجابايت كحد أدنى (يوصى بـ 8 جيجابايت)",
+spec3_title: "التخزين", spec3_desc: "25 جيجابايت مساحة فارغة", spec4_title: "سطح المكتب والنظام",
 gallery_title: "متعة بصرية", gallery_sub1: "معالج التثبيت Calamares المخصص", gallery_sub2: "سطح مكتب KDE أنيق وحديث",
 download_title: "اكتشف ABIKA", download_desc: "قم بتنزيل ملف ISO بأمان عبر SourceForge وجربه على جهاز الكمبيوتر الخاص بك.",
-download_btn: "تحميل ISO (قريباً)", footer_credit: "تم تطويره بواسطة"
+download_btn: "تحميل ABIKA 1.0 ISO (قريباً)",
+iso_meta: "الإصدار 1.0 • نظام حي وقابل للتثبيت 64-بت (~4.5 جيجابايت)",
+footer_credit: "تم التطوير بواسطة"
 }
 };
 
