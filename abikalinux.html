@@ -74,15 +74,16 @@ color: #000;
 box-shadow: 0 0 10px var(--neon-blue);
 }
 
-/* DÜZELTİLEN LOGO AYARI /
+/* DÜZELTİLEN LOGO AYARI */
 .logo-img {
-height: 65px !important; / Boyutu zorla 65px yapar /
-width: auto !important; / Genişliği orantılı ayarlar */
-max-width: 90vw;
+height: 55px !important;
+width: auto !important;
+max-width: 220px !important;
 object-fit: contain;
 margin-bottom: 5px;
 filter: drop-shadow(0 0 15px rgba(0, 210, 255, 0.5));
 transition: transform 0.3s ease;
+display: block;
 }
 
 .logo-img:hover {
@@ -320,8 +321,9 @@ html[dir="rtl"] .hero h1 { letter-spacing: normal; }
 .hero p { font-size: 1.2rem; }
 .gallery { grid-template-columns: 1fr; }
 .lang-switch { top: 15px; right: 15px; }
+html[dir="rtl"] .lang-switch { right: auto; left: 15px; }
 header { padding-top: 50px; }
-.logo-img { height: 50px !important; }
+.logo-img { height: 45px !important; max-width: 180px !important; }
 }
 </style>
 </head>
