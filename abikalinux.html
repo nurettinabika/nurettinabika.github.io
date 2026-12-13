@@ -37,8 +37,8 @@ header {
 display: flex;
 flex-direction: column;
 align-items: center;
-padding: 15px 5%;
-background: rgba(5, 5, 16, 0.8);
+padding: 10px 5%;
+background: rgba(5, 5, 16, 0.9);
 backdrop-filter: blur(10px);
 position: fixed;
 width: 100%;
@@ -51,7 +51,7 @@ border-bottom: 1px solid rgba(0, 210, 255, 0.2);
 .lang-switch {
 position: absolute;
 right: 5%;
-top: 30px;
+top: 25px;
 display: flex;
 gap: 10px;
 z-index: 1001;
@@ -74,10 +74,12 @@ color: #000;
 box-shadow: 0 0 10px var(--neon-blue);
 }
 
-/* Yeni Resim Logo /
+/* DÜZELTİLEN LOGO AYARI /
 .logo-img {
-height: 70px; / Logonun boyutu */
-width: auto;
+height: 65px !important; / Boyutu zorla 65px yapar /
+width: auto !important; / Genişliği orantılı ayarlar */
+max-width: 90vw;
+object-fit: contain;
 margin-bottom: 5px;
 filter: drop-shadow(0 0 15px rgba(0, 210, 255, 0.5));
 transition: transform 0.3s ease;
@@ -90,6 +92,7 @@ transform: scale(1.05);
 nav {
 display: flex;
 gap: 30px;
+margin-top: 5px;
 }
 
 nav a {
@@ -317,8 +320,8 @@ html[dir="rtl"] .hero h1 { letter-spacing: normal; }
 .hero p { font-size: 1.2rem; }
 .gallery { grid-template-columns: 1fr; }
 .lang-switch { top: 15px; right: 15px; }
-header { padding-top: 60px; }
-.logo-img { height: 50px; }
+header { padding-top: 50px; }
+.logo-img { height: 50px !important; }
 }
 </style>
 </head>
@@ -331,7 +334,7 @@ header { padding-top: 60px; }
 <button class="lang-btn" onclick="changeLanguage('ar', event)">AR</button>
 </div>
 
-<!-- LOGO.JPG BURADA -->
+<!-- LOGO BURADA -->
 <a href="abikalinux.html"><img src="logo.jpg" alt="ABIKA Logo" class="logo-img"></a>
 
 <nav>
@@ -373,7 +376,6 @@ header { padding-top: 60px; }
 <section id="gallery" class="screenshots">
 <h2 class="section-title" data-i18n="gallery_title">Visual Feast</h2>
 <div class="gallery">
-<!-- NEON-LOGO.JPG BURADA -->
 <div class="gallery-item">
 <img src="neon-logo.jpg" alt="ABIKA Neon Logo">
 <p data-i18n="gallery_sub1">Customized Calamares Installer</p>
