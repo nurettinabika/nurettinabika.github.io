@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ABIKA Linux | Geleceğin Debian Deneyimi</title>
+    <title>ABIKA Linux | The Future Debian Experience</title>
     <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         /* Renk Değişkenleri */
@@ -29,6 +29,7 @@
             color: var(--text-main);
             line-height: 1.6;
             overflow-x: hidden;
+            transition: all 0.3s ease;
         }
 
         /* Üst Menü (Ortalanmış Yapı) */
@@ -44,6 +45,33 @@
             top: 0;
             z-index: 1000;
             border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+        }
+
+        /* Dil Seçici Butonlar */
+        .lang-switch {
+            position: absolute;
+            right: 5%;
+            top: 30px;
+            display: flex;
+            gap: 10px;
+            z-index: 1001;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            color: var(--text-main);
+            padding: 5px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 10px var(--neon-blue);
         }
 
         .logo {
@@ -84,7 +112,7 @@
             padding: 0 20px;
             background: radial-gradient(circle at center, rgba(58, 123, 213, 0.15) 0%, var(--bg-color) 70%);
             position: relative;
-            overflow: hidden; /* Kayan yıldızların taşmasını engeller */
+            overflow: hidden;
         }
 
         /* Statik Arka Plan Yıldızları */
@@ -155,29 +183,10 @@
             z-index: 1;
         }
 
-        /* Farklı konum ve gecikmeler için yıldızlar */
-        .shooting-star:nth-child(1) {
-            top: 20%; right: -100px;
-            width: 150px;
-            animation-delay: 0s;
-        }
-        .shooting-star:nth-child(2) {
-            top: 40%; right: 10%;
-            width: 100px;
-            animation-delay: 1.5s;
-            animation-duration: 4000ms;
-        }
-        .shooting-star:nth-child(3) {
-            top: 10%; right: 30%;
-            width: 200px;
-            animation-delay: 3s;
-            animation-duration: 2500ms;
-        }
-        .shooting-star:nth-child(4) {
-            top: 70%; right: 50%;
-            width: 120px;
-            animation-delay: 5s;
-        }
+        .shooting-star:nth-child(1) { top: 20%; right: -100px; width: 150px; animation-delay: 0s; }
+        .shooting-star:nth-child(2) { top: 40%; right: 10%; width: 100px; animation-delay: 1.5s; animation-duration: 4000ms; }
+        .shooting-star:nth-child(3) { top: 10%; right: 30%; width: 200px; animation-delay: 3s; animation-duration: 2500ms; }
+        .shooting-star:nth-child(4) { top: 70%; right: 50%; width: 120px; animation-delay: 5s; }
 
         @keyframes tail {
             0% { width: 0; }
@@ -299,11 +308,17 @@
             text-decoration: none;
         }
 
+        /* RTL (Sağdan Sola) Desteği - Arapça İçin */
+        html[dir="rtl"] .lang-switch { right: auto; left: 5%; }
+        html[dir="rtl"] .hero h1 { letter-spacing: normal; }
+
         /* Mobil Uyumluluk */
         @media (max-width: 768px) {
             .hero h1 { font-size: 3rem; }
             .hero p { font-size: 1.2rem; }
             .gallery { grid-template-columns: 1fr; }
+            .lang-switch { top: 15px; right: 15px; }
+            header { padding-top: 60px; }
         }
     </style>
 </head>
@@ -311,75 +326,191 @@
 
     <!-- Üst Menü (Ortalanmış) -->
     <header>
+        <!-- Dil Seçici Butonlar -->
+        <div class="lang-switch">
+            <button class="lang-btn active" onclick="changeLanguage('en')">EN</button>
+            <button class="lang-btn" onclick="changeLanguage('tr')">TR</button>
+            <button class="lang-btn" onclick="changeLanguage('ar')">AR</button>
+        </div>
+
         <div class="logo">ABIKA</div>
         <nav>
-            <a href="#features">Özellikler</a>
-            <a href="#gallery">Galeri</a>
-            <a href="#download">İndir</a>
+            <a href="#features" data-i18n="nav_features">Features</a>
+            <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+            <a href="#download" data-i18n="nav_download">Download</a>
         </nav>
     </header>
 
     <!-- Karşılama Ekranı -->
     <section class="hero">
-        <!-- Kayan Yıldızlar -->
         <div class="shooting-star"></div>
         <div class="shooting-star"></div>
         <div class="shooting-star"></div>
         <div class="shooting-star"></div>
 
         <h1>ABIKA LINUX</h1>
-        <p>Debian'ın sarsılmaz gücünü, modern KDE masaüstü ve neon elektrik mavisi estetiğiyle buluşturan, kişiselleştirilmiş işletim sistemi deneyimi.</p>
-        <a href="#download" class="btn">Hemen İncele</a>
+        <p data-i18n="hero_desc">Combining Debian's unwavering power with a modern KDE desktop and neon electric blue aesthetics.</p>
+        <a href="#download" class="btn" data-i18n="hero_btn">Explore Now</a>
     </section>
 
     <!-- Özellikler -->
     <section id="features" class="features">
-        <h2 class="section-title">Neden ABIKA?</h2>
+        <h2 class="section-title" data-i18n="features_title">Why ABIKA?</h2>
         <div class="feature-grid">
             <div class="feature-card">
-                <h3>🛡️ Debian Güvencesi</h3>
-                <p>Dünyanın en kararlı ve güvenli temellerinden biri olan Debian üzerine inşa edildi. Kesintisiz performans sunar.</p>
+                <h3 data-i18n="feat1_title">🛡️ Debian Assurance</h3>
+                <p data-i18n="feat1_desc">Built on one of the world's most stable and secure foundations. Provides uninterrupted performance.</p>
             </div>
             <div class="feature-card">
-                <h3>🚀 KDE Plasma Gücü</h3>
-                <p>Modern, şık ve son derece özelleştirilebilir KDE masaüstü ortamı ile sisteminizi tamamen size göre şekillendirin.</p>
+                <h3 data-i18n="feat2_title">🚀 KDE Plasma Power</h3>
+                <p data-i18n="feat2_desc">Shape your system exactly to your liking with the modern, sleek, and highly customizable KDE desktop environment.</p>
             </div>
             <div class="feature-card">
-                <h3>💙 Neon Estetik</h3>
-                <p>Göz alıcı elektrik mavisi ve uzay temalı özel duvar kağıtları ile bilgisayarınızı kullanırken görsel bir şölen yaşayın.</p>
+                <h3 data-i18n="feat3_title">💙 Neon Aesthetics</h3>
+                <p data-i18n="feat3_desc">Experience a visual feast with stunning electric blue and space-themed custom wallpapers.</p>
             </div>
         </div>
     </section>
 
     <!-- Ekran Görüntüleri -->
     <section id="gallery" class="screenshots">
-        <h2 class="section-title">Görsel Şölen</h2>
+        <h2 class="section-title" data-i18n="gallery_title">Visual Feast</h2>
         <div class="gallery">
             <div class="gallery-item">
-                <!-- Resimleri GitHub'a yükleyince buradaki isimlerle aynı olduğundan emin ol -->
-                <img src="kurulum.jpg" alt="ABIKA Kurulum Ekranı">
-                <p>Özelleştirilmiş Calamares Kurulum Sihirbazı</p>
+                <img src="kurulum.jpg" alt="ABIKA Installer">
+                <p data-i18n="gallery_sub1">Customized Calamares Installer</p>
             </div>
             <div class="gallery-item">
-                <img src="masaustu.jpg" alt="ABIKA Masaüstü">
-                <p>Şık ve Modern KDE Masaüstü</p>
+                <img src="masaustu.jpg" alt="ABIKA Desktop">
+                <p data-i18n="gallery_sub2">Sleek and Modern KDE Desktop</p>
             </div>
         </div>
     </section>
 
     <!-- İndirme Alanı -->
     <section id="download" class="download-section">
-        <h2 class="section-title">ABIKA'yı Keşfedin</h2>
-        <p>ISO dosyasını SourceForge üzerinden güvenle indirin ve kendi bilgisayarınızda deneyimleyin.</p>
-        
-        <!-- SourceForge linkini hazır olunca alttaki href="#" kısmındaki # işaretinin yerine yapıştır -->
-        <a href="#" class="btn">ISO İndir (Yakında)</a>
+        <h2 class="section-title" data-i18n="download_title">Discover ABIKA</h2>
+        <p data-i18n="download_desc">Download the ISO safely via SourceForge and experience it on your own computer.</p>
+        <a href="#" class="btn" data-i18n="download_btn">Download ISO (Coming Soon)</a>
     </section>
 
     <!-- Alt Bilgi -->
     <footer>
-        <p>&copy; 2026 ABIKA Linux. <a href="https://github.com/nurettinabika" target="_blank">Nurettin Abika</a> tarafından geliştirilmiştir.</p>
+        <p>&copy; 2026 ABIKA Linux. <span data-i18n="footer_credit">Developed by</span> <a href="https://github.com/nurettinabika" target="_blank">Nurettin Abika</a>.</p>
     </footer>
 
+    <!-- Çeviri Sistemi (JavaScript) -->
+    <script>
+        const translations = {
+            en: {
+                nav_features: "Features",
+                nav_gallery: "Gallery",
+                nav_download: "Download",
+                hero_desc: "Combining Debian's unwavering power with a modern KDE desktop and neon electric blue aesthetics.",
+                hero_btn: "Explore Now",
+                features_title: "Why ABIKA?",
+                feat1_title: "🛡️ Debian Assurance",
+                feat1_desc: "Built on one of the world's most stable and secure foundations. Provides uninterrupted performance.",
+                feat2_title: "🚀 KDE Plasma Power",
+                feat2_desc: "Shape your system exactly to your liking with the modern, sleek, and highly customizable KDE desktop environment.",
+                feat3_title: "💙 Neon Aesthetics",
+                feat3_desc: "Experience a visual feast with stunning electric blue and space-themed custom wallpapers.",
+                gallery_title: "Visual Feast",
+                gallery_sub1: "Customized Calamares Installer",
+                gallery_sub2: "Sleek and Modern KDE Desktop",
+                download_title: "Discover ABIKA",
+                download_desc: "Download the ISO safely via SourceForge and experience it on your own computer.",
+                download_btn: "Download ISO (Coming Soon)",
+                footer_credit: "Developed by"
+            },
+            tr: {
+                nav_features: "Özellikler",
+                nav_gallery: "Galeri",
+                nav_download: "İndir",
+                hero_desc: "Debian'ın sarsılmaz gücünü, modern KDE masaüstü ve neon elektrik mavisi estetiğiyle buluşturan, kişiselleştirilmiş işletim sistemi deneyimi.",
+                hero_btn: "Hemen İncele",
+                features_title: "Neden ABIKA?",
+                feat1_title: "🛡️ Debian Güvencesi",
+                feat1_desc: "Dünyanın en kararlı ve güvenli temellerinden biri olan Debian üzerine inşa edildi. Kesintisiz performans sunar.",
+                feat2_title: "🚀 KDE Plasma Gücü",
+                feat2_desc: "Modern, şık ve son derece özelleştirilebilir KDE masaüstü ortamı ile sisteminizi tamamen size göre şekillendirin.",
+                feat3_title: "💙 Neon Estetik",
+                feat3_desc: "Göz alıcı elektrik mavisi ve uzay temalı özel duvar kağıtları ile bilgisayarınızı kullanırken görsel bir şölen yaşayın.",
+                gallery_title: "Görsel Şölen",
+                gallery_sub1: "Özelleştirilmiş Calamares Kurulum Sihirbazı",
+                gallery_sub2: "Şık ve Modern KDE Masaüstü",
+                download_title: "ABIKA'yı Keşfedin",
+                download_desc: "ISO dosyasını SourceForge üzerinden güvenle indirin ve kendi bilgisayarınızda deneyimleyin.",
+                download_btn: "ISO İndir (Yakında)",
+                footer_credit: "tarafından geliştirilmiştir:"
+            },
+            ar: {
+                nav_features: "المميزات",
+                nav_gallery: "المعرض",
+                nav_download: "تحميل",
+                hero_desc: "نجمع بين قوة دبيان الراسخة، وسطح مكتب KDE الحديث، وجماليات النيون الأزرق الكهربائي المذهلة.",
+                hero_btn: "استكشف الآن",
+                features_title: "لماذا ABIKA؟",
+                feat1_title: "🛡️ ضمان دبيان",
+                feat1_desc: "مبني على واحدة من أكثر الأسس استقراراً وأماناً في العالم. يوفر أداءً متواصلاً.",
+                feat2_title: "🚀 قوة KDE Plasma",
+                feat2_desc: "قم بتشكيل نظامك بالضبط كما تريد باستخدام بيئة سطح مكتب KDE الحديثة والأنيقة والقابلة للتخصيص بشكل كبير.",
+                feat3_title: "💙 جماليات النيون",
+                feat3_desc: "استمتع بمتعة بصرية مع خلفيات مذهلة باللون الأزرق الكهربائي ومواضيع فضائية.",
+                gallery_title: "متعة بصرية",
+                gallery_sub1: "معالج التثبيت Calamares المخصص",
+                gallery_sub2: "سطح مكتب KDE أنيق وحديث",
+                download_title: "اكتشف ABIKA",
+                download_desc: "قم بتنزيل ملف ISO بأمان عبر SourceForge وجربه على جهاز الكمبيوتر الخاص بك.",
+                download_btn: "تحميل ISO (قريباً)",
+                footer_credit: "تم تطويره بواسطة"
+            }
+        };
+
+        function changeLanguage(lang) {
+            // HTML dil ve yön özelliklerini ayarla
+            document.documentElement.lang = lang;
+            // Arapça seçildiyse sağdan sola (RTL) yap
+            document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+            // Tüm data-i18n etiketli elementleri bul ve metinleri değiştir
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    element.innerText = translations[lang][key];
+                }
+            });
+
+            // Butonların aktiflik durumunu güncelle
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Seçilen dili tarayıcıya kaydet (Sayfa yenilenince hatırlar)
+            localStorage.setItem('abika_lang', lang);
+        }
+
+        // Sayfa açıldığında kayıtlı dil varsa onu yükle, yoksa İngilizce başlat
+        window.onload = () => {
+            const savedLang = localStorage.getItem('abika_lang') || 'en';
+            const activeBtn = Array.from(document.querySelectorAll('.lang-btn')).find(btn => btn.innerText.toLowerCase() === savedLang);
+            
+            // Eğer buton bulunursa tıklama efektini simüle et
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+            
+            // Çevirileri uygula
+            document.documentElement.lang = savedLang;
+            document.documentElement.dir = (savedLang === 'ar') ? 'rtl' : 'ltr';
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[savedLang][key]) {
+                    element.innerText = translations[savedLang][key];
+                }
+            });
+        };
+    </script>
 </body>
 </html>
