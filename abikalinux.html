@@ -1,382 +1,385 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ABIKA Linux | Geleceğin Debian Deneyimi</title>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-/* Renk Değişkenleri */
-:root {
---bg-color: #050510;
---neon-blue: #00d2ff;
---neon-cyan: #3a7bd5;
---text-main: #e0e0e0;
---text-muted: #8b9bb4;
---card-bg: rgba(255, 255, 255, 0.05);
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABIKA Linux | Geleceğin Debian Deneyimi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Renk Değişkenleri */
+        :root {
+            --bg-color: #050510;
+            --neon-blue: #00d2ff;
+            --neon-cyan: #3a7bd5;
+            --text-main: #e0e0e0;
+            --text-muted: #8b9bb4;
+            --card-bg: rgba(255, 255, 255, 0.05);
+        }
 
-/* Genel Ayarlar */
-* {
-margin: 0;
-padding: 0;
-box-sizing: border-box;
-font-family: 'Rajdhani', sans-serif;
-}
+        /* Genel Ayarlar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', sans-serif;
+        }
 
-body {
-background-color: var(--bg-color);
-color: var(--text-main);
-line-height: 1.6;
-overflow-x: hidden;
-}
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
 
-/* Üst Menü (Ortalanmış Yapı) */
-header {
-display: flex;
-flex-direction: column;
-align-items: center;
-padding: 20px 5%;
-background: rgba(5, 5, 16, 0.8);
-backdrop-filter: blur(10px);
-position: fixed;
-width: 100%;
-top: 0;
-z-index: 1000;
-border-bottom: 1px solid rgba(0, 210, 255, 0.2);
-}
+        /* Üst Menü (Ortalanmış Yapı) */
+        header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(5, 5, 16, 0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+        }
 
-.logo {
-font-size: 32px;
-font-weight: 700;
-color: var(--neon-blue);
-text-shadow: 0 0 15px rgba(0, 210, 255, 0.7);
-letter-spacing: 4px;
-margin-bottom: 10px;
-}
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--neon-blue);
+            text-shadow: 0 0 15px rgba(0, 210, 255, 0.7);
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
 
-nav {
-display: flex;
-gap: 30px;
-}
+        nav {
+            display: flex;
+            gap: 30px;
+        }
 
-nav a {
-color: var(--text-main);
-text-decoration: none;
-font-weight: 600;
-font-size: 1.1rem;
-transition: color 0.3s ease, text-shadow 0.3s ease;
-}
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
 
-nav a:hover {
-color: var(--neon-blue);
-text-shadow: 0 0 10px var(--neon-blue);
-}
+        nav a:hover {
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
 
-/* Kahraman (Hero) Bölümü */
-.hero {
-height: 100vh;
-display: flex;
-flex-direction: column;
-justify-content: center;
-align-items: center;
-text-align: center;
-padding: 0 20px;
-background: radial-gradient(circle at center, rgba(58, 123, 213, 0.15) 0%, var(--bg-color) 70%);
-position: relative;
-overflow: hidden; /* Kayan yıldızların taşmasını engeller */
-}
+        /* Kahraman (Hero) Bölümü */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: radial-gradient(circle at center, rgba(58, 123, 213, 0.15) 0%, var(--bg-color) 70%);
+            position: relative;
+            overflow: hidden; /* Kayan yıldızların taşmasını engeller */
+        }
 
-/* Statik Arka Plan Yıldızları */
-.hero::before {
-content: '';
-position: absolute;
-top: 0; left: 0; right: 0; bottom: 0;
-background-image:
-radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
-radial-gradient(1px 1px at 40px 70px, #ffffff, rgba(0,0,0,0)),
-radial-gradient(2px 2px at 90px 40px, #00d2ff, rgba(0,0,0,0)),
-radial-gradient(1.5px 1.5px at 150px 120px, #ffffff, rgba(0,0,0,0));
-background-size: 250px 250px;
-opacity: 0.4;
-z-index: -1;
-}
+        /* Statik Arka Plan Yıldızları */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image:
+                radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #00d2ff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 150px 120px, #ffffff, rgba(0,0,0,0));
+            background-size: 250px 250px;
+            opacity: 0.4;
+            z-index: -1;
+        }
 
-.hero h1 {
-font-size: 5rem;
-color: #fff;
-text-shadow: 0 0 20px var(--neon-blue), 0 0 40px var(--neon-cyan);
-margin-bottom: 10px;
-letter-spacing: 3px;
-animation: glow 3s ease-in-out infinite alternate;
-}
+        .hero h1 {
+            font-size: 5rem;
+            color: #fff;
+            text-shadow: 0 0 20px var(--neon-blue), 0 0 40px var(--neon-cyan);
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
 
-@keyframes glow {
-from { text-shadow: 0 0 15px var(--neon-blue), 0 0 30px var(--neon-cyan); }
-to { text-shadow: 0 0 25px var(--neon-blue), 0 0 50px var(--neon-cyan); }
-}
+        @keyframes glow {
+            from { text-shadow: 0 0 15px var(--neon-blue), 0 0 30px var(--neon-cyan); }
+            to { text-shadow: 0 0 25px var(--neon-blue), 0 0 50px var(--neon-cyan); }
+        }
 
-.hero p {
-font-size: 1.5rem;
-color: var(--text-muted);
-max-width: 800px;
-margin-bottom: 40px;
-z-index: 10;
-}
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin-bottom: 40px;
+            z-index: 10;
+        }
 
-.btn {
-display: inline-block;
-padding: 15px 40px;
-font-size: 1.2rem;
-font-weight: 700;
-text-decoration: none;
-color: #000;
-background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
-border-radius: 30px;
-transition: transform 0.3s ease, box-shadow 0.3s ease;
-box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
-z-index: 10;
-}
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: #000;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
+            border-radius: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+            z-index: 10;
+        }
 
-.btn:hover {
-transform: translateY(-3px);
-box-shadow: 0 0 25px rgba(0, 210, 255, 0.8);
-}
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(0, 210, 255, 0.8);
+        }
 
-/* Kayan Yıldızlar (Shooting Stars) */
-.shooting-star {
-position: absolute;
-height: 2px;
-background: linear-gradient(-45deg, var(--neon-blue), rgba(0, 210, 255, 0));
-border-radius: 999px;
-filter: drop-shadow(0 0 6px var(--neon-blue));
-animation: tail 3000ms ease-in-out infinite, shooting 3000ms ease-in-out infinite;
-opacity: 0;
-z-index: 1;
-}
+        /* Kayan Yıldızlar (Shooting Stars) */
+        .shooting-star {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(-45deg, var(--neon-blue), rgba(0, 210, 255, 0));
+            border-radius: 999px;
+            filter: drop-shadow(0 0 6px var(--neon-blue));
+            animation: tail 3000ms ease-in-out infinite, shooting 3000ms ease-in-out infinite;
+            opacity: 0;
+            z-index: 1;
+        }
 
-/* Farklı konum ve gecikmeler için yıldızlar */
-.shooting-star:nth-child(1) {
-top: 20%; right: -100px;
-width: 150px;
-animation-delay: 0s;
-}
-.shooting-star:nth-child(2) {
-top: 40%; right: 10%;
-width: 100px;
-animation-delay: 1.5s;
-animation-duration: 4000ms;
-}
-.shooting-star:nth-child(3) {
-top: 10%; right: 30%;
-width: 200px;
-animation-delay: 3s;
-animation-duration: 2500ms;
-}
-.shooting-star:nth-child(4) {
-top: 70%; right: 50%;
-width: 120px;
-animation-delay: 5s;
-}
+        /* Farklı konum ve gecikmeler için yıldızlar */
+        .shooting-star:nth-child(1) {
+            top: 20%; right: -100px;
+            width: 150px;
+            animation-delay: 0s;
+        }
+        .shooting-star:nth-child(2) {
+            top: 40%; right: 10%;
+            width: 100px;
+            animation-delay: 1.5s;
+            animation-duration: 4000ms;
+        }
+        .shooting-star:nth-child(3) {
+            top: 10%; right: 30%;
+            width: 200px;
+            animation-delay: 3s;
+            animation-duration: 2500ms;
+        }
+        .shooting-star:nth-child(4) {
+            top: 70%; right: 50%;
+            width: 120px;
+            animation-delay: 5s;
+        }
 
-@keyframes tail {
-0% { width: 0; }
-30% { width: 150px; }
-100% { width: 0; }
-}
+        @keyframes tail {
+            0% { width: 0; }
+            30% { width: 150px; }
+            100% { width: 0; }
+        }
 
-@keyframes shooting {
-0% { transform: translateX(0) translateY(0); opacity: 1; }
-70% { opacity: 1; }
-100% { transform: translateX(-100vw) translateY(100vh); opacity: 0; }
-}
+        @keyframes shooting {
+            0% { transform: translateX(0) translateY(0); opacity: 1; }
+            70% { opacity: 1; }
+            100% { transform: translateX(-100vw) translateY(100vh); opacity: 0; }
+        }
 
-/* Özellikler Bölümü */
-.features {
-padding: 100px 5%;
-text-align: center;
-background-color: #080812;
-position: relative;
-z-index: 10;
-}
+        /* Özellikler Bölümü */
+        .features {
+            padding: 100px 5%;
+            text-align: center;
+            background-color: #080812;
+            position: relative;
+            z-index: 10;
+        }
 
-.section-title {
-font-size: 3rem;
-color: #fff;
-margin-bottom: 50px;
-text-shadow: 0 0 10px rgba(0, 210, 255, 0.3);
-}
+        .section-title {
+            font-size: 3rem;
+            color: #fff;
+            margin-bottom: 50px;
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.3);
+        }
 
-.feature-grid {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-gap: 30px;
-}
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
 
-.feature-card {
-background: var(--card-bg);
-padding: 40px 30px;
-border-radius: 15px;
-border: 1px solid rgba(0, 210, 255, 0.1);
-transition: border-color 0.3s ease, transform 0.3s ease;
-}
+        .feature-card {
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 210, 255, 0.1);
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
 
-.feature-card:hover {
-border-color: var(--neon-blue);
-transform: translateY(-5px);
-box-shadow: 0 10px 30px rgba(0, 210, 255, 0.1);
-}
+        .feature-card:hover {
+            border-color: var(--neon-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 210, 255, 0.1);
+        }
 
-.feature-card h3 {
-color: var(--neon-blue);
-font-size: 1.8rem;
-margin-bottom: 15px;
-}
+        .feature-card h3 {
+            color: var(--neon-blue);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
 
-/* Ekran Görüntüleri Bölümü */
-.screenshots {
-padding: 100px 5%;
-text-align: center;
-background-color: var(--bg-color);
-position: relative;
-z-index: 10;
-}
+        /* Ekran Görüntüleri Bölümü */
+        .screenshots {
+            padding: 100px 5%;
+            text-align: center;
+            background-color: var(--bg-color);
+            position: relative;
+            z-index: 10;
+        }
 
-.gallery {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-gap: 30px;
-margin-top: 40px;
-}
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
 
-.gallery img {
-width: 100%;
-border-radius: 10px;
-border: 2px solid rgba(0, 210, 255, 0.2);
-transition: border-color 0.3s ease, box-shadow 0.3s ease;
-box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-}
+        .gallery img {
+            width: 100%;
+            border-radius: 10px;
+            border: 2px solid rgba(0, 210, 255, 0.2);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
 
-.gallery img:hover {
-border-color: var(--neon-blue);
-box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
-}
+        .gallery img:hover {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+        }
 
-.gallery-item p {
-margin-top: 15px;
-font-size: 1.2rem;
-color: var(--text-muted);
-}
+        .gallery-item p {
+            margin-top: 15px;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
 
-/* İndirme Bölümü */
-.download-section {
-padding: 100px 5%;
-text-align: center;
-background: linear-gradient(180deg, var(--bg-color) 0%, #0a1128 100%);
-position: relative;
-z-index: 10;
-}
+        /* İndirme Bölümü */
+        .download-section {
+            padding: 100px 5%;
+            text-align: center;
+            background: linear-gradient(180deg, var(--bg-color) 0%, #0a1128 100%);
+            position: relative;
+            z-index: 10;
+        }
 
-.download-section p {
-font-size: 1.2rem;
-color: var(--text-muted);
-margin-bottom: 30px;
-}
+        .download-section p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
 
-/* Alt Bilgi (Footer) */
-footer {
-text-align: center;
-padding: 30px;
-background-color: #030308;
-border-top: 1px solid rgba(0, 210, 255, 0.1);
-color: var(--text-muted);
-position: relative;
-z-index: 10;
-}
+        /* Alt Bilgi (Footer) */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #030308;
+            border-top: 1px solid rgba(0, 210, 255, 0.1);
+            color: var(--text-muted);
+            position: relative;
+            z-index: 10;
+        }
 
-footer a {
-color: var(--neon-blue);
-text-decoration: none;
-}
+        footer a {
+            color: var(--neon-blue);
+            text-decoration: none;
+        }
 
-/* Mobil Uyumluluk */
-@media (max-width: 768px) {
-.hero h1 { font-size: 3rem; }
-.hero p { font-size: 1.2rem; }
-.gallery { grid-template-columns: 1fr; }
-}
-</style>
+        /* Mobil Uyumluluk */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .hero p { font-size: 1.2rem; }
+            .gallery { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 <body>
 
-<!-- Üst Menü (Ortalanmış) -->
-<header>
-<div class="logo">ABIKA</div>
-<nav>
-<a href="#features">Özellikler</a>
-<a href="#gallery">Galeri</a>
-<a href="#download">İndir</a>
-</nav>
-</header>
+    <!-- Üst Menü (Ortalanmış) -->
+    <header>
+        <div class="logo">ABIKA</div>
+        <nav>
+            <a href="#features">Özellikler</a>
+            <a href="#gallery">Galeri</a>
+            <a href="#download">İndir</a>
+        </nav>
+    </header>
 
-<!-- Karşılama Ekranı -->
-<section class="hero">
-<!-- Kayan Yıldızlar -->
-<div class="shooting-star"></div>
-<div class="shooting-star"></div>
-<div class="shooting-star"></div>
-<div class="shooting-star"></div>
+    <!-- Karşılama Ekranı -->
+    <section class="hero">
+        <!-- Kayan Yıldızlar -->
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
 
-<h1>ABIKA LINUX</h1>
-<p>Debian'ın sarsılmaz gücünü, modern KDE masaüstü ve neon elektrik mavisi estetiğiyle buluşturan, kişiselleştirilmiş işletim sistemi deneyimi.</p>
-<a href="#download" class="btn">Hemen İncele</a>
-</section>
+        <h1>ABIKA LINUX</h1>
+        <p>Debian'ın sarsılmaz gücünü, modern KDE masaüstü ve neon elektrik mavisi estetiğiyle buluşturan, kişiselleştirilmiş işletim sistemi deneyimi.</p>
+        <a href="#download" class="btn">Hemen İncele</a>
+    </section>
 
-<!-- Özellikler -->
-<section id="features" class="features">
-<h2 class="section-title">Neden ABIKA?</h2>
-<div class="feature-grid">
-<div class="feature-card">
-<h3>🛡️ Debian Güvencesi</h3>
-<p>Dünyanın en kararlı ve güvenli temellerinden biri olan Debian üzerine inşa edildi. Kesintisiz performans sunar.</p>
-</div>
-<div class="feature-card">
-<h3>🚀 KDE Plasma Gücü</h3>
-<p>Modern, şık ve son derece özelleştirilebilir KDE masaüstü ortamı ile sisteminizi tamamen size göre şekillendirin.</p>
-</div>
-<div class="feature-card">
-<h3>💙 Neon Estetik</h3>
-<p>Göz alıcı elektrik mavisi ve uzay temalı özel duvar kağıtları ile bilgisayarınızı kullanırken görsel bir şölen yaşayın.</p>
-</div>
-</div>
-</section>
+    <!-- Özellikler -->
+    <section id="features" class="features">
+        <h2 class="section-title">Neden ABIKA?</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>🛡️ Debian Güvencesi</h3>
+                <p>Dünyanın en kararlı ve güvenli temellerinden biri olan Debian üzerine inşa edildi. Kesintisiz performans sunar.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🚀 KDE Plasma Gücü</h3>
+                <p>Modern, şık ve son derece özelleştirilebilir KDE masaüstü ortamı ile sisteminizi tamamen size göre şekillendirin.</p>
+            </div>
+            <div class="feature-card">
+                <h3>💙 Neon Estetik</h3>
+                <p>Göz alıcı elektrik mavisi ve uzay temalı özel duvar kağıtları ile bilgisayarınızı kullanırken görsel bir şölen yaşayın.</p>
+            </div>
+        </div>
+    </section>
 
-<!-- Ekran Görüntüleri -->
-<section id="gallery" class="screenshots">
-<h2 class="section-title">Görsel Şölen</h2>
-<div class="gallery">
-<div class="gallery-item">
-<img src="kurulum.jpg" alt="ABIKA Kurulum Ekranı">
-<p>Özelleştirilmiş Calamares Kurulum Sihirbazı</p>
-</div>
-<div class="gallery-item">
-<img src="masaustu.jpg" alt="ABIKA Masaüstü">
-<p>Şık ve Modern KDE Masaüstü</p>
-</div>
-</div>
-</section>
+    <!-- Ekran Görüntüleri -->
+    <section id="gallery" class="screenshots">
+        <h2 class="section-title">Görsel Şölen</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <!-- Resimleri GitHub'a yükleyince buradaki isimlerle aynı olduğundan emin ol -->
+                <img src="kurulum.jpg" alt="ABIKA Kurulum Ekranı">
+                <p>Özelleştirilmiş Calamares Kurulum Sihirbazı</p>
+            </div>
+            <div class="gallery-item">
+                <img src="masaustu.jpg" alt="ABIKA Masaüstü">
+                <p>Şık ve Modern KDE Masaüstü</p>
+            </div>
+        </div>
+    </section>
 
-<!-- İndirme Alanı -->
-<section id="download" class="download-section">
-<h2 class="section-title">ABIKA'yı Keşfedin</h2>
-<p>ISO dosyasını SourceForge üzerinden güvenle indirin ve kendi bilgisayarınızda deneyimleyin.</p>
-<a href="#" class="btn">ISO İndir (Yakında)</a>
-</section>
+    <!-- İndirme Alanı -->
+    <section id="download" class="download-section">
+        <h2 class="section-title">ABIKA'yı Keşfedin</h2>
+        <p>ISO dosyasını SourceForge üzerinden güvenle indirin ve kendi bilgisayarınızda deneyimleyin.</p>
+        
+        <!-- SourceForge linkini hazır olunca alttaki href="#" kısmındaki # işaretinin yerine yapıştır -->
+        <a href="#" class="btn">ISO İndir (Yakında)</a>
+    </section>
 
-<!-- Alt Bilgi -->
-<footer>
-<p>© 2026 ABIKA Linux. <a href="https://github.com/nurettinabika" target="_blank">Nurettin Abika</a> tarafından geliştirilmiştir.</p>
-</footer>
+    <!-- Alt Bilgi -->
+    <footer>
+        <p>&copy; 2026 ABIKA Linux. <a href="https://github.com/nurettinabika" target="_blank">Nurettin Abika</a> tarafından geliştirilmiştir.</p>
+    </footer>
 
 </body>
 </html>
