@@ -112,6 +112,96 @@ color: var(--neon-blue);
 text-shadow: 0 0 10px var(--neon-blue);
 }
 
+/* ===== YENİ EKLENEN: A + ABIKA + NABIZ LOGO BLOĞU ===== */
+.abika-heart-wrap{
+display:flex;
+flex-direction:column;
+align-items:center;
+margin-bottom:25px;
+z-index:10;
+}
+
+/* Altıgen */
+.hexagon{
+width:200px;
+height:220px;
+background:#0a1a3a;
+clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+filter: drop-shadow(0 0 18px rgba(0,210,255,.9)) drop-shadow(0 0 45px rgba(0,210,255,.4));
+animation: gumgum 1.6s ease-in-out infinite;
+}
+.hexagon::before{
+content:'';
+position:absolute;
+inset:7px;
+background:#050a22;
+clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+.hexagon span{
+position:relative;
+z-index:2;
+font-size:120px;
+font-weight:700;
+line-height:1;
+color:#00d2ff;
+text-shadow:0 0 20px #00d2ff, 0 0 45px #00d2ff;
+}
+
+/* Nabız Alanı - 2 tane çizgi */
+.pulse-box{
+width:min(420px, 88vw);
+height:68px;
+position:relative;
+margin:10px 0 2px;
+overflow:hidden;
+}
+.pulse-box svg{
+position:absolute;
+left:0;
+width:100%;
+height:34px;
+}
+.pulse-box svg:nth-child(1){ top:2px; }
+.pulse-box svg:nth-child(2){ bottom:2px; }
+.pulse-line{
+fill:none;
+stroke-width:2.5;
+stroke-dasharray: 420 420;
+animation: pulseMove 1.6s linear infinite;
+}
+.pulse-1{ stroke:#00d2ff; filter:drop-shadow(0 0 6px #00d2ff); }
+.pulse-2{ stroke:#00ff88; filter:drop-shadow(0 0 6px #00ff88); animation-delay:.15s; }
+
+@keyframes pulseMove{
+0%{ stroke-dashoffset:420; opacity:0; }
+10%{ opacity:1; }
+90%{ opacity:1; }
+100%{ stroke-dashoffset:-420; opacity:0; }
+}
+
+/* ABIKA yazısı - gum gum */
+.abika-text{
+font-size: clamp(3.5rem, 9vw, 6.5rem);
+letter-spacing: 6px;
+color:#fff;
+text-shadow: 0 0 20px var(--neon-blue), 0 0 40px var(--neon-cyan);
+margin-bottom:10px;
+animation: gumgum 1.6s ease-in-out infinite, glow 3s ease-in-out infinite alternate;
+}
+
+/* GUM-GUM: çift atış */
+@keyframes gumgum{
+0%,100%{ transform:scale(1); }
+12%{ transform:scale(1.08); }
+22%{ transform:scale(1); }
+32%{ transform:scale(1.14); }
+45%{ transform:scale(1); }
+}
+
 /* Kahraman (Hero) Bölümü */
 .hero {
 min-height: 100vh;
@@ -363,6 +453,8 @@ html[dir="rtl"] .baslik-sinifi { letter-spacing: normal; }
 html[dir="rtl"] .lang-switch { right: auto; left: 15px; }
 header { padding-top: 50px; }
 .logo-img { height: 70px !important; }
+.hexagon{ width:160px; height:176px; }
+.hexagon span{ font-size:95px; }
 }
 </style>
 </head>
@@ -390,7 +482,20 @@ header { padding-top: 50px; }
 <div class="shooting-star"></div>
 <div class="shooting-star"></div>
 
-<h1 class="baslik-sinifi">ABIKA</h1>
+<!-- YENİ: A + NABIZ + ABIKA -->
+<div class="abika-heart-wrap">
+  <div class="hexagon"><span>A</span></div>
+
+  <div class="pulse-box">
+    <!-- 1. nabız çizgisi - 3 spike - mavi -->
+    <svg viewBox="0 0 420 34" preserveAspectRatio="none"><path class="pulse-line pulse-1" d="M0 17 L60 17 L75 17 L90 5 L105 29 L118 12 L135 17 L190 17 L205 17 L220 5 L235 29 L248 12 L265 17 L320 17 L335 17 L350 5 L365 29 L378 12 L395 17 L420 17"/></svg>
+    <!-- 2. nabız çizgisi - 3 spike - yeşil, aynı renk değil -->
+    <svg viewBox="0 0 420 34" preserveAspectRatio="none"><path class="pulse-line pulse-2" d="M0 17 L60 17 L75 17 L90 5 L105 29 L118 12 L135 17 L190 17 L205 17 L220 5 L235 29 L248 12 L265 17 L320 17 L335 17 L350 5 L365 29 L378 12 L395 17 L420 17"/></svg>
+  </div>
+
+  <h1 class="abika-text">ABIKA</h1>
+</div>
+
 <p data-i18n="hero_desc">Combining Debian's unwavering power with a modern KDE desktop and neon electric blue aesthetics.</p>
 <a href="#download" class="btn" data-i18n="hero_btn">Explore Now</a>
 </section>
