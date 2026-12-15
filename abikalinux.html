@@ -25,14 +25,14 @@ header { display: flex; flex-direction: column; align-items: center; padding: 12
 nav { display: flex; gap: 30px; margin-top: 10px; }
 nav a { color: var(--text-main); text-decoration: none; font-weight: 600; font-size: 1.1rem; }
 nav a:hover { color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); }
-.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 160px 20px 60px; background: radial-gradient(circle at center, rgba(58, 123, 213, 0.15) 0%, var(--bg-color) 70%); position: relative; overflow: hidden; }
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 170px 20px 90px; background: radial-gradient(circle at center, rgba(58, 123, 213, 0.15) 0%, var(--bg-color) 70%); position: relative; overflow: hidden; }
 .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)), radial-gradient(1px 1px at 40px 70px, #ffffff, rgba(0,0,0,0)), radial-gradient(2px 2px at 90px 40px, #00d2ff, rgba(0,0,0,0)); background-size: 250px 250px; opacity: 0.4; z-index: -1; }
 .hero p { font-size: 1.5rem; color: var(--text-muted); max-width: 800px; margin-bottom: 40px; z-index: 10; }
 .btn { display: inline-block; padding: 15px 40px; font-size: 1.2rem; font-weight: 700; text-decoration: none; color: #000; background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan)); border-radius: 30px; box-shadow: 0 0 15px rgba(0, 210, 255, 0.4); z-index: 10; }
 .btn:hover { transform: translateY(-3px); box-shadow: 0 0 25px rgba(0, 210, 255, 0.8); }
 
-/* ===== ALTIGEN DÜZELTİLDİ - 6 KENAR DA NET ===== */
-.logo-beat-wrap { display: flex; flex-direction: column; align-items: center; margin-bottom: 15px; z-index: 10; }
+/* ===== ALTIGEN - 6 KENAR NET ===== */
+.logo-beat-wrap { display: flex; flex-direction: column; align-items: center; margin-bottom: 15px; z-index: 10; width: 100%; }
 .hexagon { width: 200px; height: 220px; background: #00d2ff; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); display: flex; align-items: center; justify-content: center; position: relative; animation: gumgum 1.6s ease-in-out infinite; filter: drop-shadow(0 0 22px rgba(0,210,255,0.9)); }
 .hexagon::before { content:''; position: absolute; inset: 5px; background: #071233; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); }
 .hexagon span { position: relative; z-index: 2; font-size: 110px; font-weight: 700; color: #00d2ff !important; text-shadow: 0 0 25px #00d2ff !important; line-height: 1; }
@@ -44,17 +44,19 @@ nav a:hover { color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); }
 32% { transform: scale(1.18); }
 45% { transform: scale(1); }
 }
-.ekg-box { width: min(460px, 92vw); height: 48px; margin: 6px 0 0; position: relative; overflow: hidden; }
-.ekg-box svg { width: 100%; height: 100%; display: block; }
-.ekg-line { fill: none; stroke: #00d2ff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 600; stroke-dashoffset: 600; animation: ekgMove 1.6s linear infinite; filter: drop-shadow(0 0 6px #00d2ff); }
-@keyframes ekgMove { 0% { stroke-dashoffset: 600; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { stroke-dashoffset: -600; opacity: 0; } }
+/* ===== NABIZ DÜZELTİLDİ - KESİLMEYECEK ===== */
+.ekg-box { width: min(460px, 92vw); height: 52px; margin: 10px 0 6px; position: relative; overflow: visible; }
+.ekg-box svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.ekg-line { fill: none; stroke: #00d2ff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 640; stroke-dashoffset: 640; animation: ekgMove 1.6s linear infinite; filter: drop-shadow(0 0 6px #00d2ff); }
+@keyframes ekgMove { 0% { stroke-dashoffset: 640; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { stroke-dashoffset: -640; opacity: 0; } }
 
 .shooting-star { position: absolute; height: 2px; background: linear-gradient(-45deg, var(--neon-blue), rgba(0, 210, 255, 0)); border-radius: 999px; filter: drop-shadow(0 0 6px var(--neon-blue)); animation: tail 3000ms ease-in-out infinite, shooting 3000ms ease-in-out infinite; opacity: 0; z-index: 1; }
 .shooting-star:nth-child(1) { top: 20%; right: -100px; width: 150px; }
 .shooting-star:nth-child(2) { top: 40%; right: 10%; width: 100px; animation-delay: 1.5s; animation-duration: 4000ms; }
 @keyframes tail { 0% { width: 0; } 30% { width: 150px; } 100% { width: 0; } }
 @keyframes shooting { 0% { transform: translateX(0) translateY(0); opacity: 1; } 70% { opacity: 1; } 100% { transform: translateX(-100vw) translateY(100vh); opacity: 0; } }
-.features { padding: 100px 5%; text-align: center; background-color: #080812; position: relative; z-index: 10; }
+/* GALLERY ARTIK HERO'NUN ÜSTÜNE BİNMEYECEK */
+.features { padding: 100px 5%; text-align: center; background-color: #080812; position: relative; z-index: 10; clear: both; }
 .section-title { font-size: 3rem; color: #fff; margin-bottom: 50px; text-shadow: 0 0 10px rgba(0, 210, 255, 0.3); }
 .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
 .feature-card { background: var(--card-bg); padding: 40px 30px; border-radius: 15px; border: 1px solid rgba(0, 210, 255, 0.1); }
@@ -63,7 +65,7 @@ nav a:hover { color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); }
 .specs-bar { margin-top: 60px; padding: 30px; background: rgba(0, 210, 255, 0.04); border: 1px solid rgba(0, 210, 255, 0.18); border-radius: 15px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
 .spec-item h4 { color: var(--neon-blue); font-size: 1.3rem; }
 .spec-item p { color: var(--text-muted); font-size: 1.1rem; }
-.screenshots { padding: 100px 5%; text-align: center; }
+.screenshots { padding: 100px 5%; text-align: center; position: relative; z-index: 10; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin-top: 40px; }
 .gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; border: 2px solid rgba(0, 210, 255, 0.2); }
 .gallery-item p { margin-top: 15px; font-size: 1.2rem; color: var(--text-muted); }
